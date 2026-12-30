@@ -10,6 +10,7 @@ type (
 	Computed[T any] struct {
 		ID string
 		Deps
+
 		compute Compute[T]
 	}
 )
@@ -28,6 +29,7 @@ func (c *Computed[T]) AddDependent(dep Notifiable) {
 
 func (c *Computed[T]) Notify() {
 	fmt.Println("Computed Notify called, notifying dependents")
+
 	for dep := range c.dependents {
 		go dep.Notify()
 	}
@@ -55,5 +57,6 @@ func NewComputed[T any](compute Compute[T]) *Computed[T] {
 	}
 
 	compute(notifier)
+
 	return c
 }

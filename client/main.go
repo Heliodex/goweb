@@ -38,6 +38,7 @@ func main() {
 				if err != nil {
 					panic(err)
 				}
+
 				fmt.Println("Request finished")
 				fmt.Println("Received response from server:", res)
 

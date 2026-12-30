@@ -14,20 +14,23 @@ func main() {
 		if err != nil {
 			w.WriteHeader(http.StatusInternalServerError)
 			w.Write([]byte("Internal Server Error"))
+
 			return
 		}
+
 		w.Header().Set("Content-Type", "text/html")
 		w.Write(file)
 	})
-
 	// files
 	http.HandleFunc("/main.wasm", func(w http.ResponseWriter, r *http.Request) {
 		file, err := os.ReadFile("../client/main.wasm")
 		if err != nil {
 			w.WriteHeader(http.StatusInternalServerError)
 			w.Write([]byte("Internal Server Error"))
+
 			return
 		}
+
 		w.Header().Set("Content-Type", "application/wasm")
 		w.Write(file)
 	})
@@ -36,8 +39,10 @@ func main() {
 		if err != nil {
 			w.WriteHeader(http.StatusInternalServerError)
 			w.Write([]byte("Internal Server Error"))
+
 			return
 		}
+
 		w.Header().Set("Content-Type", "application/javascript")
 		w.Write(file)
 	})

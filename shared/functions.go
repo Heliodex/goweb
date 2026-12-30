@@ -9,6 +9,6 @@ var ThingFunc = RemoteFunc[Thing, Thing]{
 	Name: "ThingFunc",
 }
 
-func (t Thing) Validate() error {
+func (Thing) Validate() error {
 	return nil // always valid stub
 }

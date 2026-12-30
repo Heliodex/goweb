@@ -16,6 +16,7 @@ func init() {
 		fmt.Println("sending...")
 		time.Sleep(500 * time.Millisecond) // Simulate processing time
 		fmt.Println("sent")
+
 		return shared.Thing{
 			A: t.A + " processed",
 			B: t.B + 1,
@@ -42,6 +43,7 @@ func HandleRemoteFunc[ReqType, ResType shared.Data](f shared.RemoteFunc[ReqType,
 			http.Error(w, "Failed to encode response", http.StatusInternalServerError)
 			return
 		}
+
 		w.Header().Set("Content-Type", "application/octet-stream")
 	})
 	fmt.Println("Registered remote function:", f.Name)

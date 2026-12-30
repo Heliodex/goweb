@@ -17,9 +17,9 @@ type (
 	}
 
 	Notifiable interface {
-		Notify()
-		AddDependent(Notifiable)
 		AddDependency(Notifiable)
+		AddDependent(Notifiable)
+		Notify()
 	}
 
 	Deps struct {
@@ -31,11 +31,11 @@ type (
 
 const idChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
-func (cn *CustomNotifier) AddDependency(Notifiable) {}
-func (cn *CustomNotifier) AddDependent(Notifiable) {}
+func (*CustomNotifier) AddDependency(Notifiable) {}
+func (*CustomNotifier) AddDependent(Notifiable) {}
 
-func (cn *CustomNotifier) Notify() {
-	cn.notifyFunc()
+func (n *CustomNotifier) Notify() {
+	n.notifyFunc()
 }
 
 func (d *Deps) Dependencies() map[Notifiable]struct{} {
@@ -56,10 +56,12 @@ func renderElement(se Element) js.Value {
 		}
 
 		v.AddDependent(notify)
+
 		return v.Render()
 	case TagElement, TextNode:
 		return v.Render()
 	}
+
 	panic("unknown element type")
 }
 

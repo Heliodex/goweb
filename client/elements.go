@@ -37,65 +37,66 @@ func NewComputedElement(compute Compute[TagElement]) *ComputedElement {
 	}
 }
 
-func (te TagElement) Attr(key string, value any) TagElement {
-	if te.attrs == nil {
-		te.attrs = make(Attrs, 1)
+func (e TagElement) Attr(key string, value any) TagElement {
+	if e.attrs == nil {
+		e.attrs = make(Attrs, 1)
 	}
 
-	te.attrs[key] = value
+	e.attrs[key] = value
 
-	return te
+	return e
 }
 
-func (te TagElement) Children(children ...Element) TagElement {
-	te.children = children
+func (e TagElement) Children(children ...Element) TagElement {
+	e.children = children
 
-	return te
+	return e
 }
 
-func (te TagElement) On(event string, handler func()) TagElement {
-	if te.events == nil {
-		te.events = make(map[string]func(), 1)
+func (e TagElement) On(event string, handler func()) TagElement {
+	if e.events == nil {
+		e.events = make(map[string]func(), 1)
 	}
 
-	te.events[event] = handler
+	e.events[event] = handler
 
-	return te
+	return e
 }
 
-func (te TagElement) Render() js.Value {
+func (e TagElement) Render() js.Value {
 	doc := js.Global().Get("document")
-	el := doc.Call("createElement", te.name)
+	el := doc.Call("createElement", e.name)
 
-	for k, v := range te.attrs {
+	for k, v := range e.attrs {
 		el.Set(k, v)
 	}
 
-	for event, handler := range te.events {
+	for event, handler := range e.events {
 		el.Call("addEventListener", event, MakeFunc(handler))
 	}
 
-	for _, child := range te.children {
+	for _, child := range e.children {
 		el.Call("appendChild", renderElement(child))
 	}
 
 	return el
 }
 
-func (tn TextNode) Render() js.Value {
+func (n TextNode) Render() js.Value {
 	doc := js.Global().Get("document")
 
-	return doc.Call("createTextNode", tn.Text)
+	return doc.Call("createTextNode", n.Text)
 }
 
-func (cte *ComputedElement) Render() js.Value {
-	node := TagElement(cte.compute(nilNotifier)).Render()
+func (e *ComputedElement) Render() js.Value {
+	node := TagElement(e.compute(nilNotifier)).Render()
 
-	node.Call("setAttribute", "data-dynamic-id", cte.ID)
+	node.Call("setAttribute", "data-dynamic-id", e.ID)
 
 	doc := js.Global().Get("document")
+
 	// if an element with the same ID already exists, replace it
-	if existing := doc.Call("querySelector", "[data-dynamic-id='"+cte.ID+"']"); existing.Truthy() {
+	if existing := doc.Call("querySelector", "[data-dynamic-id='"+e.ID+"']"); existing.Truthy() {
 		existing.Call("replaceWith", node)
 	}
 
